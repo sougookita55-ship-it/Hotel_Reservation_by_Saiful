@@ -24,7 +24,7 @@ namespace htel
                 Console.WriteLine("Enter Customer Name:");
                 string Name = Console.ReadLine();
 
-                Console.WriteLine("Enter Number of night:");
+                Console.WriteLine("Enter Number of night you are staying:");
                 int NumberOfnight = 0;
 
                 while (true)
@@ -40,16 +40,16 @@ namespace htel
                     }
                 }
 
-                Console.WriteLine("Enter yes/no to indicate whether you want room service:");
+                Console.WriteLine("Enter yes or no to indicate whether you want room service (for yes: y ,for no : n) :");
                 string roomService;
                 while (true)
                 {
                     roomService = Console.ReadLine().Trim().ToLower();
-                    if (roomService == "yes" || roomService == "no") break;
+                    if (roomService == "y" || roomService == "n") break;
                     Console.WriteLine("Please enter yes or no:");
                 }
 
-                double cost = CalculateCost(NumberOfnight, roomService == "yes");
+                double cost = CalculateCost(NumberOfnight, roomService == "y");
 
                 Customer c = new Customer();
                 c.Name = Name;
